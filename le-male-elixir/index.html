@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Male Elixir Absolu · Zafiro Perfume (tienda independiente)</title>
+<meta name="description" content="Le Male Elixir Absolu de Jean Paul Gaultier en Zafiro Perfume, tienda independiente en Manizales. Pide por WhatsApp.">
+<meta name="theme-color" content="#0a0805">
+<link rel="icon" href="data:,">
+
+<!-- Solo se precarga la primera capa (la caja): es el elemento LCP -->
+<link rel="preload" as="image" type="image/webp"
+      href="img/caja@1x.webp"
+      imagesrcset="img/caja@1x.webp 1x, img/caja@2x.webp 2x"
+      fetchpriority="high">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+<script>
+  /* Activa la versión animada solo si el usuario no pidió reducir el movimiento.
+     Sin JS o con prefers-reduced-motion se muestra la versión estática. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+  }
+</script>
+
+<!-- ========================================================
+     META PIXEL: pega tu ID en PIXEL_ID (más abajo, en CONFIG).
+     El píxel se carga después del evento load para no afectar el LCP.
+     ======================================================== -->
+
+<style>
+  :root{
+    --bg:#0a0805;
+    --gold:#d8b25a;
+    --gold-2:#f3dc9a;
+    --ink:#f6efe1;
+    --muted:#b9ab90;
+    --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --header-h:56px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+  body{min-height:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ---------- Encabezado ---------- */
+  .top{
+    position:fixed;inset:0 0 auto 0;z-index:20;height:var(--header-h);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 18px;padding-top:env(safe-area-inset-top);
+    background:linear-gradient(to bottom,rgba(10,8,5,.85),rgba(10,8,5,0));
+  }
+  .brand{font-family:var(--serif);font-size:18px;letter-spacing:.06em;text-decoration:none}
+  .brand b{color:var(--gold-2);font-weight:400}
+  .badge{
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border:1px solid rgba(216,178,90,.35);border-radius:999px;padding:5px 10px;white-space:nowrap;
+  }
+
+  /* ---------- Escenario (versión estática por defecto) ---------- */
+  .stage{
+    position:relative;min-height:100svh;overflow:hidden;
+    padding:calc(var(--header-h) + 24px) 20px 40px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    background:
+      radial-gradient(60% 45% at 50% 42%,rgba(216,178,90,.28),rgba(216,178,90,.08) 45%,transparent 75%),
+      var(--bg);
+  }
+  .products{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:520px}
+  .box-wrap{width:44%;max-width:220px}
+  .box-wrap img{width:100%;height:auto}
+  .bottle-wrap{width:42%;max-width:210px;margin-left:-6%;position:relative}
+  .bottle-wrap .squash,.bottle-wrap img{width:100%;height:auto}
+  .bottle-wrap .atom{position:absolute;inset:0}
+  .shine,.halo,.fx,.hint{display:none}
+
+  .copy{text-align:center;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,9vw,56px);line-height:1.02;letter-spacing:.01em}
+  h1 em{font-style:italic;color:var(--gold-2)}
+  .price{font-size:22px;letter-spacing:.04em;margin-top:4px}
+  .price small{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;
+    min-height:52px;padding:0 28px;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:16px;letter-spacing:.02em;color:#1a1206;
+    background:linear-gradient(180deg,#f6e2a6,#d4a94c 55%,#b8893a);
+    box-shadow:0 10px 30px -10px rgba(216,178,90,.7),inset 0 1px 0 rgba(255,255,255,.6);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cta:active{transform:translateY(1px)}
+  .cta svg{width:20px;height:20px}
+  .indie{font-size:11.5px;color:var(--muted);line-height:1.45;max-width:320px}
+
+  /* ---------- Versión animada ---------- */
+  .anim .stage{
+    display:block;height:100vh;height:100svh;min-height:0;padding:0;
+    background:var(--bg);
+  }
+  .anim .bg-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(55% 40% at 50% 46%,rgba(216,178,90,.22),rgba(216,178,90,.06) 50%,transparent 78%);
+  }
+  .anim .products{position:absolute;inset:0;max-width:none;display:block}
+  /* Todas las capas se centran en (50%, 47%); JS solo aplica transformaciones */
+  .anim .box-wrap,.anim .bottle-wrap,.anim .halo{
+    position:absolute;left:50%;top:47%;max-width:none;margin:0;
+    transform:translate(-50%,-50%);will-change:transform,opacity;
+  }
+  .anim .box-wrap{
+    --bh:min(58svh,145vw,640px);
+    height:var(--bh);width:calc(var(--bh) * 432 / 889);
+    transform:translate(-50%,-50%) scale(.9);
+  }
+  .anim .box-wrap img{width:100%;height:100%}
+  .anim .shine{
+    display:block;position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.9;
+    background:linear-gradient(100deg,transparent 38%,rgba(255,246,214,.0) 42%,rgba(255,246,214,.95) 50%,rgba(255,246,214,0) 58%,transparent 62%);
+    background-size:300% 100%;background-position:120% 0;background-repeat:no-repeat;
+    -webkit-mask:url(img/caja@1x.webp) center/100% 100% no-repeat;
+            mask:url(img/caja@1x.webp) center/100% 100% no-repeat;
+  }
+  .anim .bottle-wrap{
+    --bh:calc(min(58svh,145vw,640px) * .86);
+    height:var(--bh);width:calc(var(--bh) * 398 / 910);
+    opacity:0;
+  }
+  .anim .bottle-wrap .squash{position:absolute;inset:0;transform-origin:50% 100%}
+  .anim .bottle-wrap .squash img{position:absolute;inset:0;width:100%;height:100%}
+  .anim .bottle-wrap .atom{z-index:0}
+  .anim .bottle-wrap .body{z-index:1}
+  .anim .halo{
+    display:block;pointer-events:none;opacity:0;
+    width:min(120vw,900px);height:min(120vw,900px);
+    background:radial-gradient(closest-side,rgba(243,210,130,.55),rgba(216,178,90,.22) 40%,rgba(216,178,90,.06) 65%,transparent);
+  }
+  .anim .fx{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .anim .copy{
+    position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:440px;
+    padding:0 22px calc(28px + env(safe-area-inset-bottom));
+    pointer-events:none;
+  }
+  .anim .copy > *{opacity:0;transform:translateY(24px)}
+  .anim .copy.on{pointer-events:auto}
+  .anim .hint{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);pointer-events:none;
+  }
+  .anim .hint i{width:1px;height:28px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  @media (min-width:900px){
+    .anim .copy{left:auto;right:6vw;bottom:auto;top:50%;transform:translateY(-50%);margin:0;text-align:left;align-items:flex-start;max-width:460px}
+    .anim .copy .indie{text-align:left}
+    .stage{flex-direction:row;gap:60px}
+  }
+
+  /* ---------- Pie / aviso legal ---------- */
+  .legal{
+    position:relative;z-index:2;background:var(--bg);
+    padding:48px 22px calc(40px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(216,178,90,.18);
+    text-align:center;color:var(--muted);font-size:13px;line-height:1.6;
+  }
+  .legal strong{color:var(--ink);font-weight:600}
+  .legal p{max-width:560px;margin:0 auto 12px}
+  .legal .cta{margin:8px auto 22px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <!-- Cambia el nombre de la tienda si hace falta -->
+  <a class="brand" href="#">Zafiro <b>Perfume</b></a>
+  <span class="badge">Tienda independiente</span>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-label="Le Male Elixir Absolu">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+
+    <div class="products">
+      <div class="box-wrap">
+        <img class="box" src="img/caja@1x.webp" srcset="img/caja@1x.webp 1x, img/caja@2x.webp 2x"
+             width="432" height="889" alt="Caja de Le Male Elixir Absolu de Jean Paul Gaultier"
+             fetchpriority="high" decoding="async">
+        <div class="shine" aria-hidden="true"></div>
+      </div>
+      <div class="bottle-wrap">
+        <div class="squash">
+          <img class="atom" src="img/atomizador@1x.webp" srcset="img/atomizador@1x.webp 1x, img/atomizador@2x.webp 2x"
+               width="398" height="910" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+          <img class="body" src="img/frasco@1x.webp" srcset="img/frasco@1x.webp 1x, img/frasco@2x.webp 2x"
+               width="398" height="910" alt="Frasco de Le Male Elixir Absolu" fetchpriority="low" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <canvas class="fx" aria-hidden="true"></canvas>
+
+    <div class="copy">
+      <p class="eyebrow">Jean Paul Gaultier</p>
+      <h1>Le Male <em>Elixir Absolu</em></h1>
+      <!-- ===== PRECIO: reemplaza [PRECIO] por el valor real (ej. $000.000) ===== -->
+      <p class="price"><span data-precio>[PRECIO]</span> COP<small>Consulta disponibilidad y entrega en Manizales</small></p>
+      <!-- ===== BOTÓN WHATSAPP / COMPRA: el número se configura en CONFIG.whatsapp ===== -->
+      <a class="cta" data-cta href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <p class="indie">Zafiro Perfume es una tienda independiente. No somos el sitio oficial de Jean Paul Gaultier ni estamos afiliados a la marca.</p>
+    </div>
+
+    <div class="hint" aria-hidden="true">Desliza<i></i></div>
+  </section>
+
+  <footer class="legal">
+    <p><strong>Distribuidor independiente.</strong> Esta página pertenece a Zafiro Perfume, una tienda independiente. No es el sitio oficial de Jean Paul Gaultier.</p>
+    <p>Jean Paul Gaultier y Le Male son marcas registradas de sus respectivos titulares. Las imágenes del producto se usan solo con fines ilustrativos.</p>
+    <a class="cta" data-cta href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p>© <span data-year>2026</span> Zafiro Perfume · Manizales, Colombia</p>
+  </footer>
+</main>
+
+<!-- GSAP + ScrollTrigger (única librería) -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+
+<script>
+/* =========================================================
+   CONFIG: edita estos valores
+   ========================================================= */
+const CONFIG = {
+  whatsapp: '57XXXXXXXXXX',            // número con indicativo, sin + ni espacios
+  mensaje: 'Hola, quiero información del Le Male Elixir Absolu.',
+  PIXEL_ID: ''                         // ID de tu Meta Pixel (vacío = desactivado)
+};
+
+/* ---------- Enlaces de WhatsApp + eventos de píxel ---------- */
+(function () {
+  const href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensaje);
+  document.querySelectorAll('[data-cta]').forEach(a => {
+    a.href = href;
+    a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact', { content_name: 'Le Male Elixir Absolu' }); });
+  });
+  const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* ---------- Meta Pixel (se carga después del LCP) ---------- */
+window.addEventListener('load', () => {
+  if (!CONFIG.PIXEL_ID) return;
+  setTimeout(() => {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.PIXEL_ID);
+    fbq('track', 'PageView');
+  }, 1200);
+});
+
+/* =========================================================
+   ANIMACIÓN CONTROLADA POR SCROLL
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  if (!root.classList.contains('anim')) return;               // reduced motion o sin animación
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); return; } // CDN caído → estático
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage'), boxW = $('.box-wrap'), box = $('.box'), shine = $('.shine');
+  const botW = $('.bottle-wrap'), squash = $('.squash'), atom = $('.atom');
+  const halo = $('.halo'), canvas = $('.fx'), ctx = canvas.getContext('2d');
+  const copy = $('.copy'), copyItems = [...copy.children], hint = $('.hint');
+
+  // La máscara del brillo usa la misma resolución que eligió el navegador
+  const setMask = () => { if (box.currentSrc) { shine.style.webkitMaskImage = shine.style.maskImage = `url("${box.currentSrc}")`; } };
+  box.complete ? setMask() : box.addEventListener('load', setMask);
+
+  /* ---------- Estado animable (lo mueve GSAP; render() lo aplica) ---------- */
+  const S = { boxScale: .9, shine: 0, rise: 0, boxDrop: 0, boxFade: 0, grow: 0, tilt: 0, halo: 0,
+              settle: 0, press: 0, squash: 0, spray: 0, flash: 0, toFinal: 0, copy: 0 };
+
+  /* ---------- Medidas (se recalculan al cambiar tamaño) ---------- */
+  let L = {};
+  const wide = matchMedia('(min-width: 900px)');
+  function measure() {
+    const vw = stage.clientWidth, vh = stage.clientHeight;
+    const boxH = boxW.offsetHeight, botH = botW.offsetHeight, botWd = botW.offsetWidth;
+    const cy = vh * .47;
+    let fx = 0, fy = 0, fs = 1;
+    if (wide.matches) {
+      fx = vw * .30 - vw / 2;                 // frasco a la izquierda, texto a la derecha
+      fs = 1;
+    } else {
+      const copyTop = vh - copy.offsetHeight;  // espacio libre sobre el bloque de texto
+      const avail = copyTop - 64;              // 64 = encabezado + margen
+      const grownH = botH * 1.12;
+      fs = Math.min(1, (avail * .9) / grownH);
+      const targetCenter = 60 + avail / 2 + 4;
+      fy = targetCenter - cy;
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    L = { vw, vh, cy, boxH, botH, botWd, fx, fy, fs, dpr };
+  }
+
+  /* ---------- Render de las capas DOM ---------- */
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  let nozzle = { x: 0, y: 0, s: 1 };
+
+  function render() {
+    const { boxH, botH, cy, fx, fy, fs } = L;
+
+    // CAJA: zoom 0.9→1, baja y se desvanece
+    const bScale = S.boxScale;
+    const bY = S.boxDrop * boxH * 1.0;
+    boxW.style.transform = `translate(-50%,-50%) translate3d(0,${bY}px,0) scale(${bScale})`;
+    boxW.style.opacity = 1 - S.boxFade;
+    boxW.style.visibility = S.boxFade >= 1 ? 'hidden' : 'visible';
+    shine.style.backgroundPosition = `${lerp(120, -20, S.shine)}% 0`;
+
+    // FRASCO: sale desde dentro de la caja
+    const boxTop = cy + bY - (boxH * bScale) / 2;
+    const startCenter = (cy - boxH / 2) + botH / 2 + boxH * .06;  // empieza oculto dentro de la caja
+    // sube por encima del centro mientras la caja baja; luego vuelve al centro
+    let centerY = lerp(startCenter, cy - boxH * .2, S.rise);
+    centerY = lerp(centerY, cy, S.settle);
+    let x = 0;
+    let scale = lerp(1, 1.12, S.grow);
+    // paso final: deja espacio al texto
+    centerY = lerp(centerY, cy + fy, S.toFinal);
+    x = lerp(0, fx, S.toFinal);
+    scale = scale * lerp(1, fs, S.toFinal);
+
+    const dy = centerY - cy;
+    botW.style.opacity = S.rise > 0 ? 1 : 0;
+    botW.style.transform = `translate(-50%,-50%) translate3d(${x}px,${dy}px,0) rotate(${S.tilt}deg) scale(${scale})`;
+
+    // Máscara: solo se ve la parte del frasco que ya salió por la boca de la caja
+    if (S.rise > 0 && S.boxFade < 1) {
+      const top = centerY - (botH * scale) / 2;
+      const clipY = boxTop + boxH * bScale * .045;               // justo bajo el borde de la tapa
+      const local = (clipY - top) / scale;
+      const edge = local;
+      const m = `linear-gradient(to bottom,#000 0,#000 ${Math.max(0, edge - 10)}px,transparent ${Math.max(0, edge)}px)`;
+      botW.style.webkitMaskImage = botW.style.maskImage = m;
+    } else {
+      botW.style.webkitMaskImage = botW.style.maskImage = 'none';
+    }
+
+    // Pulsar el atomizador y rebote tipo resorte
+    atom.style.transform = `translate3d(0,${S.press * 7 / scale}px,0)`;
+    const q = S.squash;
+    squash.style.transform = `scale(${1 + q * .02},${1 - q * .045})`;
+
+    // Halo dorado
+    halo.style.opacity = clamp01(S.halo * .9 + S.flash * .35);
+    halo.style.transform = `translate(-50%,-50%) translate3d(${x}px,${dy - botH * .05}px,0) scale(${lerp(.55, 1, S.halo) + S.flash * .12})`;
+
+    // Posición de la boquilla en pantalla (para el rocío)
+    const rad = S.tilt * Math.PI / 180;
+    const lx = 0, ly = (-.5 + .02) * botH * scale;
+    nozzle.x = L.vw / 2 + x + lx * Math.cos(rad) - ly * Math.sin(rad);
+    nozzle.y = cy + dy + lx * Math.sin(rad) + ly * Math.cos(rad) + S.press * 7;
+    nozzle.s = scale;
+
+    // Texto: fade-up escalonado
+    copyItems.forEach((el, i) => {
+      const t = clamp01((S.copy - i * .12) / .6);
+      el.style.opacity = t;
+      el.style.transform = `translate3d(0,${(1 - t) * 24}px,0)`;
+    });
+    copy.classList.toggle('on', S.copy > .5);
+    hint.style.opacity = clamp01(1 - S.shine * 4);
+
+    drawFx();
+  }
+
+  /* ---------- Partículas de rocío (canvas) ---------- */
+  const sprite = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,246,220,1)');
+    r.addColorStop(.35, 'rgba(244,214,140,.55)');
+    r.addColorStop(1, 'rgba(216,178,90,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
+  })();
+  // generador pseudoaleatorio determinista: la animación se ve igual al subir o bajar
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const few = window.innerWidth < 600 ? 1 : 1.4;
+  const drops = Array.from({ length: Math.round(150 * few) }, () => ({
+    a: -Math.PI / 2 + (rnd() - .5) * 2.9 * (0.3 + rnd() * .7),   // hacia arriba y a los lados
+    v: .35 + rnd() * .65, tb: rnd() * .3, life: .45 + rnd() * .35,
+    size: 1.2 + rnd() * 2.6, wob: rnd() * 6.28, al: .35 + rnd() * .5
+  }));
+  const mist = Array.from({ length: 22 }, () => ({
+    a: -Math.PI / 2 + (rnd() - .5) * 1.8, v: .2 + rnd() * .45, tb: rnd() * .2,
+    life: .6 + rnd() * .35, size: 26 + rnd() * 40, wob: rnd() * 6.28, al: .05 + rnd() * .07
+  }));
+  const motes = drops.filter((_, i) => i % 4 === 0);
+
+  let time = 0;
+  function drawFx() {
+    const { vw, vh, boxH } = L;
+    ctx.clearRect(0, 0, vw, vh);
+    if (S.spray <= 0 && S.flash <= 0) return;
+    ctx.globalCompositeOperation = 'lighter';
+    const R = boxH * .75 * nozzle.s, ox = nozzle.x, oy = nozzle.y, sp = S.spray;
+
+    const draw = (p, isMist) => {
+      const u = (sp - p.tb) / p.life;
+      if (u <= 0 || u >= 1) return null;
+      const e = 1 - Math.pow(1 - u, 3);
+      const px = ox + Math.cos(p.a) * R * p.v * e + Math.sin(u * 5 + p.wob) * 10 * u;
+      const py = oy + Math.sin(p.a) * R * p.v * e - u * u * 30;
+      const a = Math.min(1, u / .1) * Math.pow(1 - u, 1.6) * p.al;
+      const s = p.size * (1 + u * (isMist ? 1.5 : 2.4));
+      ctx.globalAlpha = a; ctx.drawImage(sprite, px - s, py - s, s * 2, s * 2);
+      return [px, py];
+    };
+    mist.forEach(p => draw(p, true));
+    drops.forEach(p => draw(p, false));
+
+    // Destello que se asienta
+    if (S.flash > 0) {
+      const gx = ox, gy = oy - R * .25, gr = R * 1.1;
+      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+      g.addColorStop(0, `rgba(255,236,190,${.38 * S.flash})`);
+      g.addColorStop(.4, `rgba(216,178,90,${.14 * S.flash})`);
+      g.addColorStop(1, 'rgba(216,178,90,0)');
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      // polvo dorado que queda flotando y titila
+      const settle = clamp01((sp - .75) / .25);
+      motes.forEach((p, i) => {
+        const e = .85;
+        const px = ox + Math.cos(p.a) * R * p.v * e * 1.05 + Math.sin(time * .6 + p.wob) * 4;
+        const py = oy + Math.sin(p.a) * R * p.v * e + settle * 18 * p.v + Math.cos(time * .5 + p.wob) * 3;
+        const tw = .35 + .65 * Math.pow(Math.sin(time * 1.6 + i * 1.7), 2);
+        ctx.globalAlpha = settle * tw * .55 * Math.min(1, S.flash * 2);
+        const s = p.size * 1.4;
+        ctx.drawImage(sprite, px - s, py - s, s * 2, s * 2);
+      });
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // Bucle solo para el titileo final, activo mientras se ve la sección
+  let visible = true, raf = 0;
+  const tick = t => { time = t / 1000; if (S.flash > 0) drawFx(); raf = visible ? requestAnimationFrame(tick) : 0; };
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); })
+    .observe(stage);
+
+  /* ---------- Línea de tiempo (100 unidades = 100 % del recorrido) ---------- */
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: render });
+  // 1) 0–20 %: caja, zoom lento y brillo
+  tl.to(S, { boxScale: 1, duration: 20 }, 0)
+    .to(S, { shine: 1, duration: 16, ease: 'power1.inOut' }, 3)
+  // 2) 20–50 %: el frasco sale de la caja; la caja baja y se desvanece
+    .to(S, { rise: 1, duration: 30, ease: 'power2.inOut' }, 20)
+    .to(S, { boxDrop: 1, duration: 30, ease: 'power2.in' }, 20)
+    .to(S, { boxFade: 1, duration: 16 }, 34)
+  // 3) 50–70 %: crece, se inclina ±4°, halo más intenso
+    .to(S, { settle: 1, duration: 10, ease: 'power2.inOut' }, 50)
+    .to(S, { grow: 1, duration: 20, ease: 'power1.inOut' }, 50)
+    .to(S, { tilt: -4, duration: 7, ease: 'sine.inOut' }, 50)
+    .to(S, { tilt: 4, duration: 8, ease: 'sine.inOut' }, 57)
+    .to(S, { tilt: 0, duration: 6, ease: 'sine.inOut' }, 65)
+    .to(S, { halo: 1, duration: 20, ease: 'power1.in' }, 50)
+  // 4) 70–85 %: oprimir atomizador, rebote de resorte y rocío
+    .to(S, { press: 1, duration: 4, ease: 'power2.in' }, 71)
+    .to(S, { press: 0, duration: 6, ease: 'power2.out' }, 76)
+    .to(S, { squash: 1, duration: 4, ease: 'power2.in' }, 71)
+    .to(S, { squash: 0, duration: 10, ease: 'elastic.out(1,0.3)' }, 75)
+    .to(S, { spray: 1, duration: 22 }, 74.5)
+  // 5) 85–100 %: destello que se asienta y aparece el texto
+    .to(S, { flash: 1, duration: 6, ease: 'power2.out' }, 84)
+    .to(S, { flash: .4, duration: 10, ease: 'power1.inOut' }, 90)
+    .to(S, { toFinal: 1, duration: 13, ease: 'power2.inOut' }, 86)
+    .to(S, { copy: 1, duration: 11, ease: 'power2.out' }, 88)
+    .to({}, { duration: 0 }, 100);
+
+  let viewed = false;
+  ScrollTrigger.create({
+    trigger: stage,
+    start: 'top top',
+    end: () => '+=' + Math.round(stage.clientHeight * 4),   // ~4 pantallas de recorrido
+    pin: true,
+    scrub: 0.9,
+    animation: tl,
+    invalidateOnRefresh: true,
+    onRefresh: () => { measure(); render(); },
+    onUpdate: self => {
+      if (!viewed && self.progress > .9) { viewed = true; if (window.fbq) fbq('track', 'ViewContent', { content_name: 'Le Male Elixir Absolu' }); }
+    }
+  });
+  addEventListener('resize', () => { measure(); render(); });
+  measure(); render();
+});
+</script>
+</body>
+</html>
