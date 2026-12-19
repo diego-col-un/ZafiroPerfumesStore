@@ -13,12 +13,18 @@
       href="img/caja@1x.webp"
       imagesrcset="img/caja@1x.webp 1x, img/caja@2x.webp 2x"
       fetchpriority="high">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <script>
   /* Activa la versión animada solo si el usuario no pidió reducir el movimiento.
      Sin JS o con prefers-reduced-motion se muestra la versión estática. */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  /* ?anim=1 fuerza la animación (para pruebas); ?debug=1 muestra por qué no anima */
+  window.__q = new URLSearchParams(location.search);
+  window.__reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Con "reducir movimiento" se usa una versión suave: misma secuencia, sin rebote ni rocío.
+     Para volver a la versión estática en esos teléfonos, pon SOFT_ON_REDUCE = false. */
+  var SOFT_ON_REDUCE = true;
+  window.__soft = window.__reduce && __q.get('anim') !== '1';
+  if (!window.__reduce || SOFT_ON_REDUCE || __q.get('anim') === '1') {
     document.documentElement.classList.add('anim');
   }
 </script>
@@ -226,9 +232,9 @@
   </footer>
 </main>
 
-<!-- GSAP + ScrollTrigger (única librería) -->
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<!-- GSAP + ScrollTrigger servidos desde el mismo sitio (carpeta js/), sin depender de un CDN -->
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/ScrollTrigger.min.js"></script>
 
 <script>
 /* =========================================================
@@ -269,8 +275,18 @@ window.addEventListener('load', () => {
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
-  if (!root.classList.contains('anim')) return;               // reduced motion o sin animación
-  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); return; } // CDN caído → estático
+  const why = msg => {
+    console.warn('[landing] ' + msg);
+    if (window.__q.get('debug') === '1') {
+      const d = document.createElement('div');
+      d.textContent = msg;
+      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 12px;border-radius:10px;background:#300;color:#fff;font:13px/1.4 system-ui';
+      document.body.appendChild(d);
+    }
+  };
+  if (!root.classList.contains('anim')) { why('Sin animación: el teléfono tiene activado "reducir movimiento" / "quitar animaciones". Prueba con ?anim=1'); return; }
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); why('Sin animación: no cargó js/gsap.min.js o js/ScrollTrigger.min.js (revisa que la carpeta js/ esté subida).'); return; }
+  if (window.__q.get('debug') === '1') why((window.__soft ? 'Animación suave (el teléfono pide reducir movimiento)' : 'Animación completa') + ' ✔ (GSAP ' + gsap.version + ')');
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -345,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dy = centerY - cy;
     botW.style.opacity = S.rise > 0 ? 1 : 0;
-    botW.style.transform = `translate(-50%,-50%) translate3d(${x}px,${dy}px,0) rotate(${S.tilt}deg) scale(${scale})`;
+    botW.style.transform = `translate(-50%,-50%) translate3d(${x}px,${dy}px,0) rotate(${window.__soft ? S.tilt * .5 : S.tilt}deg) scale(${scale})`;
 
     // Máscara: solo se ve la parte del frasco que ya salió por la boca de la caja
     if (S.rise > 0 && S.boxFade < 1) {
@@ -361,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Pulsar el atomizador y rebote tipo resorte
     atom.style.transform = `translate3d(0,${S.press * 7 / scale}px,0)`;
-    const q = S.squash;
+    const q = window.__soft ? 0 : S.squash;
     squash.style.transform = `scale(${1 + q * .02},${1 - q * .045})`;
 
     // Halo dorado
@@ -416,6 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.clearRect(0, 0, vw, vh);
     if (S.spray <= 0 && S.flash <= 0) return;
     ctx.globalCompositeOperation = 'lighter';
+    const soft = window.__soft;
     const R = boxH * .75 * nozzle.s, ox = nozzle.x, oy = nozzle.y, sp = S.spray;
 
     const draw = (p, isMist) => {
@@ -429,8 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.globalAlpha = a; ctx.drawImage(sprite, px - s, py - s, s * 2, s * 2);
       return [px, py];
     };
-    mist.forEach(p => draw(p, true));
-    drops.forEach(p => draw(p, false));
+    if (!soft) { mist.forEach(p => draw(p, true)); drops.forEach(p => draw(p, false)); }
 
     // Destello que se asienta
     if (S.flash > 0) {
@@ -442,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
       // polvo dorado que queda flotando y titila
       const settle = clamp01((sp - .75) / .25);
-      motes.forEach((p, i) => {
+      if (!soft) motes.forEach((p, i) => {
         const e = .85;
         const px = ox + Math.cos(p.a) * R * p.v * e * 1.05 + Math.sin(time * .6 + p.wob) * 4;
         const py = oy + Math.sin(p.a) * R * p.v * e + settle * 18 * p.v + Math.cos(time * .5 + p.wob) * 3;
